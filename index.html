@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidence Clinic — The Specialist Others Send You To</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a1f2e;
+      --red: #cc2b2b;
+      --red-hover: #b52424;
+      --white: #ffffff;
+      --off-white: #f8f8f6;
+      --light-gray: #f2f2f0;
+      --mid-gray: #e0e0dc;
+      --text-body: #3a3f4e;
+      --text-muted: #7a7f8e;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+      --shadow-header: 0 2px 16px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-body);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===================== LAYOUT ===================== */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 96px 0; }
+
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+      body { font-size: 15px; }
+    }
+
+    /* ===================== BUTTONS ===================== */
+    .btn-red {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 28px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      min-height: 48px;
+      border-radius: 3px;
+      letter-spacing: 0.01em;
+    }
+    .btn-red:hover { background: var(--red-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      min-height: 48px;
+      border-radius: 3px;
+      letter-spacing: 0.01em;
+    }
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    /* ===================== HEADER ===================== */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      transition: box-shadow 0.25s ease;
+    }
+    #site-header.scrolled { box-shadow: var(--shadow-header); }
+    #site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .header-phone {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    @media (max-width: 768px) {
+      #site-header { height: 64px; }
+      .header-phone { display: none; }
+      .logo { font-size: 20px; }
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    .star-icons { color: #e8a800; font-size: 16px; letter-spacing: 1px; }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero-subhead {
+      font-size: 18px;
+      color: var(--text-body);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+    .hero-cta-wrap { margin-bottom: 20px; }
+    .hero-micro {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .hero-image {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      #hero { padding: 48px 0; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-grid > div:first-child { order: 2; }
+      .hero-image { order: 1; }
+      .hero-image img { height: 300px; }
+      .hero h1 { font-size: 32px; }
+      .hero-subhead { font-size: 16px; }
+      .btn-red { width: 100%; text-align: center; display: block; }
+    }
+
+    /* ===================== STATS BAND ===================== */
+    #stats-band {
+      background: var(--navy);
+      padding: 40px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+    }
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
+      .stat-number { font-size: 26px; }
+    }
+
+    /* ===================== PROBLEM/REFRAME ===================== */
+    #problem {
+      background: var(--off-white);
+    }
+    .problem-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .problem-inner h2 {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 32px;
+      line-height: 1.15;
+    }
+    .problem-inner p {
+      font-size: 17px;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .problem-inner p:last-child { margin-bottom: 0; }
+    .red-emphasis { color: var(--red); font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .problem-inner h2 { font-size: 24px; }
+      .problem-inner p { font-size: 15px; }
+    }
+
+    /* ===================== TRUST-VALUE ROW ===================== */
+    #trust-values {
+      background: var(--white);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .trust-item {
+      text-align: center;
+      padding: 32px 20px;
+      border: 1px solid var(--mid-gray);
+      border-radius: 4px;
+      transition: box-shadow 0.2s ease;
+    }
+    .trust-item:hover { box-shadow: var(--shadow-md); }
+    .trust-icon { font-size: 32px; margin-bottom: 16px; }
+    .trust-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .trust-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    /* ===================== REVIEWS ===================== */
+    #reviews {
+      background: var(--light-gray);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header h2 {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .section-header .sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .review-stars { color: #e8a800; font-size: 14px; letter-spacing: 1px; margin-bottom: 14px; }
+    .review-quote {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+    .review-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .review-location {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .reviews-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .review-grid { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 24px; }
+    }
+
+    /* ===================== ALTERNATING BENEFITS ===================== */
+    .benefit-section {
+      background: var(--white);
+    }
+    .benefit-section:nth-child(even) { background: var(--off-white); }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .benefit-grid.reversed { direction: rtl; }
+    .benefit-grid.reversed > * { direction: ltr; }
+    .benefit-img { border-radius: 4px; overflow: hidden; }
+    .benefit-img img { width: 100%; height: 420px; object-fit: cover; }
+    .benefit-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .benefit-text h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .benefit-text p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .benefit-bullets {
+      list-style: none;
+      margin: 20px 0 28px;
+    }
+    .benefit-bullets li {
+      font-size: 15px;
+      color: var(--text-body);
+      padding: 8px 0;
+      padding-left: 22px;
+      position: relative;
+      border-bottom: 1px solid var(--mid-gray);
+    }
+    .benefit-bullets li:last-child { border-bottom: none; }
+    .benefit-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        direction: ltr !important;
+      }
+      .benefit-img img { height: 260px; }
+      .benefit-text h2 { font-size: 24px; }
+      .btn-red { width: 100%; text-align: center; display: block; }
+    }
+
+    /* ===================== TEAM STRIP ===================== */
+    #team-strip {
+      padding: 0;
+      position: relative;
+    }
+    .team-strip-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .team-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26,31,46,0.75);
+      padding: 20px 40px;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 768px) {
+      .team-strip-img { height: 240px; }
+      .team-caption { padding: 16px 24px; font-size: 14px; }
+    }
+
+    /* ===================== TRUST PILLARS ===================== */
+    #trust-pillars {
+      background: var(--navy);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    .pillar {
+      text-align: center;
+      color: var(--white);
+      padding: 40px 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+    }
+    .pillar-icon { font-size: 36px; margin-bottom: 20px; }
+    .pillar h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .pillars-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* ===================== PROCESS ===================== */
+    #process {
+      background: var(--white);
+    }
+    #process .section-header { margin-bottom: 64px; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+    .process-step::after {
+      content: '→';
+      position: absolute;
+      right: -24px;
+      top: 32px;
+      font-size: 24px;
+      color: var(--mid-gray);
+      font-weight: 300;
+    }
+    .process-step:last-child::after { display: none; }
+    .step-number {
+      font-size: 72px;
+      font-weight: 800;
+      color: var(--mid-gray);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.04em;
+    }
+    .step-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .process-grid { grid-template-columns: 1fr; gap: 40px; }
+      .process-step::after { display: none; }
+      .step-number { font-size: 56px; }
+    }
+
+    /* ===================== PULL QUOTE ===================== */
+    #pull-quote {
+      background: var(--off-white);
+      text-align: center;
+    }
+    .pull-quote-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quote-mark {
+      font-size: 80px;
+      color: var(--mid-gray);
+      line-height: 0.6;
+      margin-bottom: 24px;
+      font-family: Georgia, serif;
+    }
+    blockquote {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .quote-attr {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 768px) {
+      blockquote { font-size: 18px; }
+    }
+
+    /* ===================== DOCTOR AUTHORITY ===================== */
+    #doctor {
+      background: var(--white);
+    }
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .doctor-img { border-radius: 4px; overflow: hidden; }
+    .doctor-img img { width: 100%; height: 480px; object-fit: cover; object-position: top; }
+    .doctor-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .doctor-text h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .doctor-title {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .doctor-text p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .doctor-stats {
+      display: flex;
+      gap: 32px;
+      margin: 28px 0;
+    }
+    .d-stat { text-align: left; }
+    .d-stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .d-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .doctor-grid { grid-template-columns: 1fr; gap: 32px; }
+      .doctor-img img { height: 300px; }
+      .doctor-text h2 { font-size: 24px; }
+      .doctor-stats { gap: 20px; }
+      .btn-red { width: 100%; text-align: center; display: block; }
+    }
+
+    /* ===================== SECOND PROOF ===================== */
+    #second-proof {
+      background: var(--light-gray);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .proof-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .proof-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .proof-stars { color: #e8a800; font-size: 16px; letter-spacing: 2px; margin-bottom: 18px; }
+    .proof-quote {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .proof-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 768px) {
+      .proof-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===================== FAQ ===================== */
+    #faq {
+      background: var(--white);
+    }
+    #faq .section-header { margin-bottom: 56px; }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--mid-gray);
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color 0.2s ease;
+      user-select: none;
+      gap: 16px;
+    }
+    .faq-question:hover { color: var(--red); }
+    .faq-icon {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--red);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; }
+    .faq-answer-inner {
+      padding: 0 0 24px;
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 768px) {
+      .faq-question { font-size: 15px; padding: 20px 0; }
+      .faq-answer-inner { font-size: 14px; }
+    }
+
+    /* ===================== FINAL CTA ===================== */
+    #final-cta {
+      background: var(--navy);
+      text-align: center;
+    }
+    #final-cta h2 {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 36px;
+    }
+    .cta-bullets {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px 40px;
+      margin-bottom: 40px;
+    }
+    .cta-bullets li {
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      padding-left: 22px;
+      position: relative;
+    }
+    .cta-bullets li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+    }
+    .final-cta-btn {
+      font-size: 18px;
+      padding: 18px 40px;
+      margin-bottom: 20px;
+    }
+    .cta-phone {
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      #final-cta h2 { font-size: 28px; }
+      .cta-bullets { flex-direction: column; align-items: flex-start; max-width: 280px; margin: 0 auto 36px; }
+      .final-cta-btn { width: 100%; text-align: center; display: block; font-size: 16px; padding: 16px 24px; }
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #0f1218;
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .footer-contact {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-contact a { transition: color 0.2s; }
+    .footer-contact a:hover { color: var(--white); }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== HEADER ======================== -->
+  <header id="site-header">
+    <div class="container">
+      <div class="logo">Confidence</div>
+      <div class="header-right">
+        <span class="header-phone">555-800-1234</span>
+        <a href="#final-cta" class="btn-red">Book Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== HERO ======================== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero">
+          <div class="hero-stars">
+            <span class="star-icons">★★★★★</span>
+            <span>4.9 stars · 800+ verified reviews</span>
+          </div>
+          <h1>The Specialist Others Send You To</h1>
+          <p class="hero-subhead">Confidence Clinic is a private specialist practice trusted by patients across the region. We focus on one thing — and we do it better than anyone.</p>
+          <div class="hero-cta-wrap">
+            <a href="#final-cta" class="btn-red">Book Your Free Consultation</a>
+          </div>
+          <p class="hero-micro">No pressure. No obligation. We answer every question.</p>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Professional medical consultation" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== STATS BAND ======================== -->
+  <section id="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">800+</div>
+          <div class="stat-label">Verified Patient Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">14 yrs</div>
+          <div class="stat-label">Specialist Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Patient Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Focus Specialist Practice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROBLEM / REFRAME ======================== -->
+  <section id="problem">
+    <div class="container">
+      <div class="problem-inner">
+        <h2>You Deserve a Specialist,<br>Not a Generalist</h2>
+        <p>Most patients spend months in waiting rooms, seeing practitioners who handle dozens of different procedures. They get advice shaped by broad protocols, not individual expertise. What they really deserve — what you deserve — is a clinician who has dedicated their entire career to one area.</p>
+        <p>When a procedure is routine to a generalist, it's profound to you. Every decision, every detail, every outcome matters. A specialist who has performed thousands of the same procedure sees nuances that others simply cannot. They anticipate your questions before you ask them, and they prepare for scenarios others haven't considered.</p>
+        <p>The difference between good and exceptional isn't equipment or location. <span class="red-emphasis">The right specialist changes everything.</span> That's not a slogan — it's what our patients tell us, year after year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TRUST-VALUE ROW ======================== -->
+  <section id="trust-values">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🎯</div>
+          <div class="trust-title">Specialist Focus</div>
+          <p class="trust-desc">We dedicate our entire practice to one area — meaning our depth of expertise is unmatched.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🤝</div>
+          <div class="trust-title">Low-Stress Process</div>
+          <p class="trust-desc">From your first call to your final follow-up, we guide you clearly so nothing feels uncertain.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <div class="trust-title">Complete Discretion</div>
+          <p class="trust-desc">Your privacy is protected at every stage. We operate with the highest standards of confidentiality.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div class="trust-title">Clear Recovery Path</div>
+          <p class="trust-desc">No surprises. We explain your recovery timeline precisely so you can plan with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== REVIEWS ======================== -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Patients Say</h2>
+        <p class="sub">Trusted by 800+ patients across the UK</p>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"I was terrified to even make the call. By the end of my consultation I felt completely informed and calm."</p>
+          <div class="review-author">Michael R.</div>
+          <div class="review-location">Manchester</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Three years later and I still tell everyone about my experience here. The results changed my confidence completely."</p>
+          <div class="review-author">James T.</div>
+          <div class="review-location">London</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"The team never made me feel rushed. Every single question I had was answered before I even asked it."</p>
+          <div class="review-author">David K.</div>
+          <div class="review-location">Leeds</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"I researched every clinic in the country. Confidence was the obvious choice after my first consultation."</p>
+          <div class="review-author">Marcus W.</div>
+          <div class="review-location">Edinburgh</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Recovery was exactly as they described. No surprises, no complications, total support throughout."</p>
+          <div class="review-author">Tom F.</div>
+          <div class="review-location">Bristol</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Professional, discreet, and genuinely world-class results. I'd recommend them to any man in my situation."</p>
+          <div class="review-author">Simon H.</div>
+          <div class="review-location">Birmingham</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"I waited two years to do this. I wish I'd called Confidence on day one."</p>
+          <div class="review-author">Andrew B.</div>
+          <div class="review-location">Glasgow</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"The doctor explained everything clearly, and the results exceeded what I hoped for."</p>
+          <div class="review-author">Chris M.</div>
+          <div class="review-location">Cardiff</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"From first call to final follow-up — a completely five-star experience."</p>
+          <div class="review-author">Daniel P.</div>
+          <div class="review-location">Liverpool</div>
+        </div>
+      </div>
+      <div class="reviews-cta">
+        <a href="#final-cta" class="btn-red">Read More Reviews — Book a Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BENEFIT SECTION 1 — image left ======================== -->
+  <section class="benefit-section" style="padding: 96px 0;">
+    <div class="container">
+      <div class="benefit-grid">
+        <div class="benefit-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Specialist consultation" />
+        </div>
+        <div class="benefit-text">
+          <div class="benefit-eyebrow">Specialist Expertise</div>
+          <h2>When Experience Is the Only Variable That Matters</h2>
+          <p>There are practitioners, and there are specialists. The distinction isn't a title — it's the accumulation of thousands of cases, the pattern recognition that only comes from repetition, and the confidence that transforms a procedure into a near-guaranteed outcome.</p>
+          <p>Our lead specialist has performed this procedure more times than most practitioners have seen it. When experience is the variable, the results speak for themselves.</p>
+          <ul class="benefit-bullets">
+            <li>Dedicated single-specialty practice since 2010</li>
+            <li>2,000+ procedures and counting</li>
+            <li>Ongoing advanced training and peer collaboration</li>
+          </ul>
+          <a href="#final-cta" class="btn-red">Book a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BENEFIT SECTION 2 — text left ======================== -->
+  <section class="benefit-section" style="padding: 96px 0; background: var(--off-white);">
+    <div class="container">
+      <div class="benefit-grid reversed">
+        <div class="benefit-text">
+          <div class="benefit-eyebrow">The Process</div>
+          <h2>Clearer Than You Think. Easier Than You Fear.</h2>
+          <p>Most people hesitate for months — not because they're unsure about the outcome, but because they're unsure about the process. What happens at the consultation? How long is recovery really? What do I need to prepare?</p>
+          <p>We've designed our entire patient journey around removing those unknowns. Every step is explained before you arrive. Every question is welcomed. By the time you proceed, you'll feel like you've already lived through it — calmly, confidently, and completely informed.</p>
+          <ul class="benefit-bullets">
+            <li>No-pressure consultation with the lead specialist</li>
+            <li>Full written summary and recovery plan provided</li>
+            <li>Dedicated aftercare coordinator from day one</li>
+          </ul>
+          <a href="#final-cta" class="btn-red">Book a Consultation</a>
+        </div>
+        <div class="benefit-img">
+          <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=80" alt="Clear medical process" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BENEFIT SECTION 3 — image left ======================== -->
+  <section class="benefit-section" style="padding: 96px 0;">
+    <div class="container">
+      <div class="benefit-grid">
+        <div class="benefit-img">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Private clinic comfort" />
+        </div>
+        <div class="benefit-text">
+          <div class="benefit-eyebrow">Privacy & Comfort</div>
+          <h2>Private, Discreet, and Entirely on Your Terms</h2>
+          <p>From the moment you make contact, your privacy is our priority. Our practice operates with the absolute discretion you'd expect from a high-calibre private specialist. No waiting rooms shared with other services. No unnecessary disclosures. A quiet, professional environment where you can speak openly and feel completely at ease.</p>
+          <p>This is your decision, your body, your timeline. We don't push. We don't pressurise. We simply give you everything you need to make the right choice — on your terms, at your pace.</p>
+          <a href="#final-cta" class="btn-red">Book a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TEAM STRIP ======================== -->
+  <section id="team-strip">
+    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1200&q=80" alt="Confidence Clinic team" class="team-strip-img" />
+    <div class="team-caption">Our team — specialists who listen.</div>
+  </section>
+
+  <!-- ======================== TRUST PILLARS ======================== -->
+  <section id="trust-pillars">
+    <div class="container">
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-icon">🏅</div>
+          <h3>Board-Certified Specialist</h3>
+          <p>Our lead practitioner holds full board certification in their specialty — with continuous professional development, not just baseline qualifications.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📋</div>
+          <h3>Transparent From Day One</h3>
+          <p>Pricing, process, risks, and recovery — you hear all of it at the consultation. No surprises, no small print, no decisions made under pressure.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <h3>14 Years. Thousands of Patients.</h3>
+          <p>Over a decade of focused practice in a single specialty. The experience we bring is not broad — it's deep. That depth is why patients travel from across the country.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROCESS ======================== -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p class="sub">Three straightforward steps — no confusion, no pressure</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-number">01</div>
+          <div class="step-title">Free Consultation</div>
+          <p class="step-desc">Meet with our lead specialist to discuss your situation, ask every question, and understand all options. No obligation, no pressure.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">02</div>
+          <div class="step-title">Your Appointment</div>
+          <p class="step-desc">When you're ready, we schedule your procedure at a time that suits you. Our team prepares everything so you arrive confident and calm.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">03</div>
+          <div class="step-title">Recovery & Results</div>
+          <p class="step-desc">Your recovery plan is clear and supported. Your aftercare coordinator checks in at every stage. Results that last a lifetime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PULL QUOTE ======================== -->
+  <section id="pull-quote">
+    <div class="container">
+      <div class="pull-quote-inner">
+        <div class="quote-mark">"</div>
+        <blockquote>"I spent months second-guessing myself. The moment I walked into Confidence, I knew I was in the right place."</blockquote>
+        <p class="quote-attr">— Robert A., Verified Patient</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== DOCTOR AUTHORITY ======================== -->
+  <section id="doctor">
+    <div class="container">
+      <div class="doctor-grid">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. James Harlow" />
+        </div>
+        <div class="doctor-text">
+          <div class="doctor-eyebrow">Meet the Specialist</div>
+          <h2>Dr. James Harlow, MD</h2>
+          <p class="doctor-title">Lead Specialist, Confidence Clinic</p>
+          <p>Dr. Harlow has spent 14 years building one of the country's most focused specialist practices. He trained under internationally recognised clinicians before establishing Confidence Clinic with a single guiding principle: that depth of expertise, not breadth of services, is what changes patient outcomes.</p>
+          <p>He personally leads every consultation and every procedure. When you come to Confidence, you're not handed off to an associate — you work with the specialist from start to finish.</p>
+          <div class="doctor-stats">
+            <div class="d-stat">
+              <div class="d-stat-num">14</div>
+              <div class="d-stat-label">Years in Practice</div>
+            </div>
+            <div class="d-stat">
+              <div class="d-stat-num">2,000+</div>
+              <div class="d-stat-label">Procedures Performed</div>
+            </div>
+            <div class="d-stat">
+              <div class="d-stat-num">98%</div>
+              <div class="d-stat-label">Patient Satisfaction</div>
+            </div>
+          </div>
+          <a href="#final-cta" class="btn-red">Meet Dr. Harlow — Book a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SECOND PROOF ======================== -->
+  <section id="second-proof">
+    <div class="container">
+      <div class="section-header">
+        <h2>More Patient Stories</h2>
+        <p class="sub">Real people. Real results.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">"The results were beyond what I imagined possible. This changed my life."</p>
+          <p class="proof-author">— Richard S., Verified Patient</p>
+        </div>
+        <div class="proof-card">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">"Twelve months on — still the best decision I've ever made."</p>
+          <p class="proof-author">— Thomas B., Verified Patient</p>
+        </div>
+        <div class="proof-card">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">"I was in and out with zero complications. Total five-star experience."</p>
+          <p class="proof-author">— Nathan C., Verified Patient</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FAQ ======================== -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p class="sub">Answers to the questions we hear most often</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-question">
+            Is this procedure right for me?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The best way to determine suitability is through a free, no-obligation consultation with Dr. Harlow. During this conversation, he'll review your specific situation, discuss your expectations, and give you an honest assessment. There's no pressure to proceed — this is purely an informational meeting designed to help you make the best decision for yourself.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            How long does the procedure take?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Most procedures are completed within a single appointment, typically lasting one to two hours. You'll be given a precise timeline during your consultation based on your individual circumstances. We never rush — every appointment is allocated the time it genuinely requires.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            What is the recovery process like?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Recovery varies by individual, but most patients return to normal daily activity within a short period. You'll receive a detailed written recovery plan before your procedure — not after — so you can prepare properly. Our aftercare coordinator will check in with you at each stage and is always available to answer questions.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            Will there be visible scarring?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Our techniques are designed to minimise any visible marks. Dr. Harlow will walk you through exactly what to expect during your consultation, including the long-term appearance of any healing sites. With 14 years of specialist experience, he has refined his approach to optimise both outcomes and aesthetics.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            How much does it cost?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Pricing is discussed transparently during your consultation. There are no hidden fees and no vague estimates — you'll receive a clear, written quote that covers everything. We also offer flexible payment arrangements for eligible patients. Our commitment to transparency means you'll never be surprised by a bill.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            Is it painful?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Patient comfort is a clinical priority, not an afterthought. The procedure is performed under local anaesthesia, meaning you'll feel no pain during the appointment itself. Some patients experience mild discomfort during the initial recovery period — this is normal, manageable, and temporary. Dr. Harlow will explain exactly what sensations to expect and when.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            When will I see results?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Many patients notice improvements within the first few weeks, with final results becoming fully apparent as healing completes over several months. At your consultation, Dr. Harlow will give you a realistic and specific timeline so your expectations are grounded in fact. Our 98% patient satisfaction rate reflects outcomes that consistently meet or exceed what was discussed.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            How do I get started?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Simply click "Book Your Free Consultation" anywhere on this page, or call us at 555-800-1234. We'll arrange a convenient time for your first appointment with Dr. Harlow. The consultation is completely free and carries no obligation whatsoever. You leave with information — nothing else, unless you choose to proceed.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FINAL CTA ======================== -->
+  <section id="final-cta">
+    <div class="container">
+      <h2>Ready to Take the First Step?</h2>
+      <ul class="cta-bullets">
+        <li>Free consultation with the lead specialist</li>
+        <li>Speak directly with Dr. Harlow</li>
+        <li>No waiting lists</li>
+        <li>Completely discreet</li>
+      </ul>
+      <a href="tel:5558001234" class="btn-red final-cta-btn">Book Your Free Consultation</a>
+      <p class="cta-phone">Or call: 555-800-1234</p>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Confidence</div>
+        <div class="footer-contact">
+          <a href="mailto:hello@confidenceclinic.com">hello@confidenceclinic.com</a>
+          <a href="tel:5558001234">555-800-1234</a>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 Confidence Clinic. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script>
+    // Sticky header shadow on scroll
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        // Close all open items
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+        });
+
+        // Open clicked item if it was closed
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
